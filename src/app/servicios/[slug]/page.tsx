@@ -4,12 +4,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { MetaViewContent } from "@/components/meta-view-content";
+import { EthosMonitorCallout } from "@/components/services/ethos-monitor-callout";
 import { ServiceCard } from "@/components/services/service-card";
 import { WhatsAppCtaLink } from "@/components/whatsapp-cta-link";
 import { Section } from "@/components/layout/section";
 import { FadeIn } from "@/components/motion/fade-in";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import {
+  ETHOS_MONITOR_CLIPPING_URL,
+  ETHOS_MONITOR_MEDIA_URL,
+  ETHOS_MONITOR_SERVICE_SLUG,
+} from "@/lib/ethos-monitor";
 import {
   catalogServices,
   getRelatedServices,
@@ -99,6 +105,22 @@ function JsonLd({
       },
     },
     url: serviceUrl,
+    ...(service.slug === ETHOS_MONITOR_SERVICE_SLUG
+      ? {
+          availableChannel: [
+            {
+              "@type": "ServiceChannel",
+              name: "Monitoreo de medios",
+              serviceUrl: ETHOS_MONITOR_MEDIA_URL,
+            },
+            {
+              "@type": "ServiceChannel",
+              name: "Press clipping",
+              serviceUrl: ETHOS_MONITOR_CLIPPING_URL,
+            },
+          ],
+        }
+      : {}),
   };
 
   const faqSchema = {
@@ -229,6 +251,12 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               ))}
             </ol>
           </FadeIn>
+
+          {service.slug === ETHOS_MONITOR_SERVICE_SLUG ? (
+            <FadeIn delay={0.06}>
+              <EthosMonitorCallout />
+            </FadeIn>
+          ) : null}
 
           <FadeIn delay={0.08}>
             <h2 className="text-2xl font-semibold text-ethos-white">

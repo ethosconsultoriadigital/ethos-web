@@ -1,7 +1,9 @@
 import Link from "next/link";
 
 import { Logo } from "@/components/brand/logo";
+import { ExternalLink } from "@/components/external-link";
 import { navigation } from "@/lib/content";
+import { ETHOS_MONITOR_HOME_URL } from "@/lib/ethos-monitor";
 import { catalogServices } from "@/lib/services";
 import { siteConfig } from "@/lib/site";
 
@@ -16,6 +18,11 @@ export function SiteFooter() {
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-ethos-muted">
             Consultoría y estrategia digital para instituciones que exigen
             precisión, discreción y respuesta en tiempo crítico.
+          </p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed">
+            <ExternalLink href={ETHOS_MONITOR_HOME_URL}>
+              Plataforma de monitoreo de medios Ethos Monitor
+            </ExternalLink>
           </p>
         </div>
 
